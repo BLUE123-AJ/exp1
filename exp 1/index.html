@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adhija Patil | Portfolio</title>
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ================= GLOBAL ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#f5f7fa;
+    color:#1f2937;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+main{
+    flex:1;
+}
+
+section{
+    padding:80px 40px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:30px;
+    position:relative;
+}
+
+h2::after{
+    content:'';
+    width:60px;
+    height:3px;
+    background:#2563eb;
+    display:block;
+    margin:10px auto;
+}
+
+/* ================= HEADER ================= */
+header{
+    background:#111827;
+    color:white;
+    padding:18px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:600;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#60a5fa;
+}
+
+.menu-toggle{
+    display:none;
+}
+
+.hamburger{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* ================= ABOUT ================= */
+#about{
+    background:white;
+}
+
+.about-container{
+    display:flex;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.about-container img{
+    width:240px;
+    border-radius:50%;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{ transform:translateY(0);}
+    50%{ transform:translateY(-10px);}
+}
+
+.about-text{
+    flex:1;
+    font-size:17px;
+    line-height:1.7;
+}
+
+/* ================= PROJECTS ================= */
+#projects{
+    background:#eef2ff;
+}
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:30px;
+}
+
+.project-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+.project-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(0,0,0,0.15);
+}
+
+.project-card img{
+    width:100%;
+    border-radius:8px;
+}
+
+.project-card h3{
+    margin:15px 0 10px;
+}
+
+.project-card a{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 15px;
+    background:#2563eb;
+    color:white;
+    border-radius:6px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.project-card a:hover{
+    background:#1d4ed8;
+}
+
+/* ================= CONTACT ================= */
+#contact{
+    background:white;
+}
+
+.contact-container{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.contact-info{
+    flex:1;
+    font-size:16px;
+    line-height:1.8;
+}
+
+.contact-info i{
+    color:#2563eb;
+    margin-right:10px;
+}
+
+.contact-form{
+    flex:1;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+label{
+    font-weight:500;
+}
+
+input, textarea{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #d1d5db;
+    font-size:14px;
+}
+
+textarea{
+    height:120px;
+    resize:vertical;
+}
+
+button{
+    padding:12px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.social-icons{
+    margin:10px 0;
+}
+
+.social-icons a{
+    color:white;
+    margin:0 10px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.social-icons a:hover{
+    color:#60a5fa;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+
+    nav ul{
+        position:absolute;
+        top:70px;
+        right:0;
+        width:100%;
+        background:#111827;
+        flex-direction:column;
+        text-align:center;
+        display:none;
+    }
+
+    nav ul li{
+        margin:15px 0;
+    }
+
+    .hamburger{
+        display:block;
+    }
+
+    .menu-toggle:checked + .hamburger + nav ul{
+        display:flex;
+    }
+
+    .about-container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .contact-container{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav-container">
+    <div class="logo">Adhija Patil</div>
+
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</div>
+</header>
+
+<main>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="about-container">
+    <img src="photooo.jpg" alt="Adhija Patil Profile Picture">
+    <div class="about-text">
+        <p>Hello! I'm <strong>Adhija Patil</strong> a Computer Engineering student interested in Data Science and analytical problem-solving. I am working on strengthening my knowledge in programming, data structures, and database systems to build a solid technical base for data-driven applications. In my free time, I enjoy swimming and reading, which support my focus and personal growth.</p>
+    </div>
+</div>
+</section>
+
+<section id="projects">
+<h2>My Projects</h2>
+<div class="projects-grid">
+
+<div class="project-card">
+    
+    <h3>Portfolio Website</h3>
+    <p>Responsive portfolio designed using HTML and CSS with modern layout techniques.</p>
+    <a href="https://github.com/BLUE123-AJ/website.github.io">View Project</a>
+</div>
+
+<div class="project-card">
+    
+    <h3>Digital Nursery Tracker</h3>
+    <p>A web-based nursery management system to track plant inventory, growth status, watering schedules, and sales records using database integration.</p>
+    <a href="https://github.com/BLUE123-AJ/Digital-nursery-tracker.git">View Project</a>
+</div>
+
+<div class="project-card">
+    
+    <h3>WORD GUESSING GAME</h3>
+    <p>A word guessing game built using core programming concepts to demonstrate logical thinking, input handling, and control flow implementation.</p>
+    <a href="https://github.com/BLUE123-AJ/game.github.io">View Project</a>
+</div>
+
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+
+<div class="contact-container">
+
+<div class="contact-info">
+    <p><i class="fas fa-user"></i><strong>Name:</strong> Adhija Patil</p>
+    <p><i class="fas fa-envelope"></i><strong>Email:</strong> adhija.patil@email.com</p>
+    <p><i class="fas fa-phone"></i><strong>Phone:</strong> +91-XXXXXXXXXX</p>
+    <p>I am open to internships, collaborations , and placement opportunities.</p>
+</div>
+
+<div class="contact-form">
+<form>
+    <label for="name">Full Name</label>
+    <input type="text" id="name" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" required>
+
+    <label for="message">Message</label>
+    <textarea id="message"></textarea>
+
+    <button type="submit">Send Message</button>
+</form>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Adhija Patil</p>
+    <div class="social-icons">
+        <a href="www.linkedin.com/in/adhija-patil-06269b379"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+</footer>
+
+</body>
+</html>
